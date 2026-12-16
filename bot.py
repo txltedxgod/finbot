@@ -1,27 +1,38 @@
+import calendar
 import logging
 import os
 import re
-import calendar
+from datetime import date, datetime, timedelta
+
 import httpx
-from datetime import datetime, date, timedelta
 from dotenv import load_dotenv
-
-# .env (стандарт), затем fin.env как legacy-фолбэк для старых установок
-load_dotenv()
-load_dotenv("fin.env")
-
 from telegram import (
-    Update, InlineKeyboardButton, InlineKeyboardMarkup,
-    ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove, BotCommand
+    BotCommand,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    KeyboardButton,
+    ReplyKeyboardMarkup,
+    ReplyKeyboardRemove,
+    Update,
 )
 from telegram.ext import (
-    Application, CommandHandler, MessageHandler,
-    CallbackQueryHandler, ConversationHandler, filters, ContextTypes, ExtBot
+    Application,
+    CallbackQueryHandler,
+    CommandHandler,
+    ContextTypes,
+    ConversationHandler,
+    ExtBot,
+    MessageHandler,
+    filters,
 )
 
 from database import Database
-from i18n import TRANSLATIONS, CURRENCIES, LANG_NAMES, t
-from premium_emoji import render, custom_id_for, button_parts
+from i18n import CURRENCIES, LANG_NAMES, TRANSLATIONS, t
+from premium_emoji import button_parts, custom_id_for, render
+
+# .env (standard), then fin.env as legacy fallback
+load_dotenv()
+load_dotenv("fin.env")
 
 
 # ─── PREMIUM EMOJI BOT ───────────────────────────────────────────────────────
@@ -284,7 +295,8 @@ def category_keyboard(lang: str, user_id: int) -> InlineKeyboardMarkup:
                 f"{emoji} {name}", callback_data=f"pcat_{key}"
             ))
         if len(row) == 2:
-            rows.append(row); row = []
+            rows.append(row)
+            row = []
     if row:
         rows.append(row)
 
@@ -292,7 +304,8 @@ def category_keyboard(lang: str, user_id: int) -> InlineKeyboardMarkup:
     for c in db.get_custom_categories(user_id):
         crow.append(InlineKeyboardButton(c["name"], callback_data=f"ccat_{c['id']}"))
         if len(crow) == 2:
-            rows.append(crow); crow = []
+            rows.append(crow)
+            crow = []
     if crow:
         rows.append(crow)
 
@@ -510,15 +523,18 @@ def format_month_report(records, year: int, month: int, lang: str, default_curre
         dt = datetime.strptime(d, "%Y-%m-%d")
         wd = weekdays[dt.weekday()]
         for code, vals in by_day[d].items():
-            inc = vals["income"]; exp = vals["expense"]
+            inc = vals["income"]
+            exp = vals["expense"]
             income_by_cur[code]  = income_by_cur.get(code, 0) + inc
             expense_by_cur[code] = expense_by_cur.get(code, 0) + exp
             bal  = inc - exp
             sign = "+" if bal >= 0 else "-"
             sym  = cur_symbol(code)
             row  = f"`{dt.strftime('%d.%m')}` ({wd})  "
-            if inc: row += f"💚 {fmt(inc)}"
-            if exp: row += f"  🔴 {fmt(exp)}"
+            if inc:
+                row += f"💚 {fmt(inc)}"
+            if exp:
+                row += f"  🔴 {fmt(exp)}"
             row += f"  ��{sign}{fmt(abs(bal))} {sym}"
             day_lines.append(row)
 

@@ -1,24 +1,33 @@
-# Finance Bot
+# FinBot
 
 [English](README.md) · [Українська](README.uk.md)
 
-A personal income and expense tracker Telegram bot built with `python-telegram-bot` and SQLite. Supports logging transactions, daily/monthly reports, an inline date-picker calendar, and category statistics.
+Personal Telegram finance tracker built with **python-telegram-bot**, **SQLite**, and live currency conversion via **Frankfurter** / **fawazahmed0** APIs.
 
-## Quick start
+---
+
+## Features
+
+- Income and expense tracking with custom and predefined categories.
+- Multi-currency support (`USD`, `EUR`, `CZK`, `UAH`, `RUB`, etc.) with automatic exchange rate conversion.
+- Monthly summaries, category breakdowns, and inline interactive menus.
+- Interface localization (`en`, `uk`, `ru`) stored per user in SQLite.
+
+## Quick Start
 
 ```bash
-git clone https://github.com/txltedxgod/finbot.git
-cd finbot
 pip install -r requirements.txt
 cp .env.example .env
-# set BOT_TOKEN in .env
+# Set BOT_TOKEN in .env
 python bot.py
 ```
 
-## Tests
+## Testing & Linting
 
 ```bash
-pytest
+pip install -r requirements.txt pytest ruff
+ruff check .
+pytest -v tests/
 ```
 
 ## License

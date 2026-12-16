@@ -1,24 +1,33 @@
-# Finance Bot
+# FinBot
 
 [English](README.md) · [Українська](README.uk.md)
 
-Telegram-бот для особистого обліку доходів і витрат на базі `python-telegram-bot` та SQLite. Підтримує додавання транзакцій, денні й місячні звіти, вбудований календар вибору дати та статистику за категоріями.
+Персональний Telegram-бот для обліку фінансів на **python-telegram-bot**, **SQLite** та курсах валют через API **Frankfurter** / **fawazahmed0**.
+
+---
+
+## Можливості
+
+- Облік доходів і витрат із системними та власними категоріями.
+- Мультивалютність (`USD`, `EUR`, `CZK`, `UAH`, `RUB` тощо) з автоматичною конвертацією за поточним курсом.
+- Місячні підсумки, статистика за категоріями та інтерактивні inline-меню.
+- Локалізація інтерфейсу (`en`, `uk`, `ru`) зі збереженням налаштувань користувача в SQLite.
 
 ## Швидкий старт
 
 ```bash
-git clone https://github.com/txltedxgod/finbot.git
-cd finbot
 pip install -r requirements.txt
 cp .env.example .env
-# вкажіть BOT_TOKEN у .env
+# Вкажіть BOT_TOKEN у .env
 python bot.py
 ```
 
-## Тести
+## Тестування та лінтинг
 
 ```bash
-pytest
+pip install -r requirements.txt pytest ruff
+ruff check .
+pytest -v tests/
 ```
 
 ## Ліцензія
