@@ -1,31 +1,53 @@
-# FinBot
+# finbot
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/finbot/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/finbot/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Personal Telegram finance tracker built with **python-telegram-bot**, **SQLite**, and live currency conversion via **Frankfurter** / **fawazahmed0** APIs.
+
+## Highlights
+
+- **Focused Python codebase** — structured around `.pytest_cache/ (CACHEDIR.TAG, README.md, v)`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
-## Features
+## Architecture
 
-- Income and expense tracking with custom and predefined categories.
-- Multi-currency support (`USD`, `EUR`, `CZK`, `UAH`, `RUB`, etc.) with automatic exchange rate conversion.
-- Monthly summaries, category breakdowns, and inline interactive menus.
-- Interface localization (`en`, `uk`, `ru`) stored per user in SQLite.
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-## Quick Start
+## Project layout
+
+```text
+.pytest_cache/ (CACHEDIR.TAG, README.md, v)
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+DEPLOY.md
+bot.py
+database.py
+finbot.service
+i18n.py
+premium_emoji.py
+pyproject.toml
+requirements.txt
+tests/ (test_database.py)
+```
+
+## Quick start
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env
-# Set BOT_TOKEN in .env
 python bot.py
 ```
 
-## Testing & Linting
+## Testing
 
 ```bash
-pip install -r requirements.txt pytest ruff
 ruff check .
 pytest -v tests/
 ```
